@@ -1,0 +1,10 @@
+64-2:0:9 ETH ZURICH
+71-1916 RNP
+71-20965 GEANT Core
+71-203311 NATO Cooperative Cyber Defence Centre of Excellence (CCDCoE)
+71-2:0:3f KREONET Chicago Core
+71-2:0:40 KREONET Seattle Core
+71-2:0:5c UFMS
+71-2:0:152 UFES
+71-61574 UFMG
+71-10881 UFPR
