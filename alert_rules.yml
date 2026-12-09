@@ -1,0 +1,60 @@
+groups:
+  - name: scion_cert_alerts
+    rules:
+      - alert: Certificado_Expirando_7Dias
+        expr: (trustengine_signer_expiration_time_second - time()) / 86400 < 7
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Certificado SCION expira em breve ({{ $labels.instance }})"
+          description: "O certificado assinante da instância {{ $labels.instance }} irá expirar em menos de 7 dias. É necessária a renovação para evitar a falha do plano de controle."
+
+      - alert: Certificado_Expirando_3Dias
+        expr: (trustengine_signer_expiration_time_second - time()) / 86400 < 3
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Certificado SCION expiração CRÍTICA ({{ $labels.instance }})"
+          description: "O certificado assinante da instância {{ $labels.instance }} irá expirar em menos de 3 dias. Risco iminente de interrupção do roteamento."
+
+      - alert: Falha_Verificacao_Criptografica
+        expr: (sum(increase(control_beaconing_received_beacons_total{result="err_verify"}[5m])) or vector(0)) > 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Falha de validação em Beacons SCION"
+          description: "A rede recebeu beacons de roteamento com assinatura corrompida ou inválida nos últimos 5 minutos. Investigar a integridade dos ASes vizinhos."
+
+  - name: scion_availability_alerts
+    rules:
+      - alert: Servico_SCION_Fora_DoAr
+        expr: up{instance!="host.docker.internal:33401"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Serviço SCION inativo ({{ $labels.instance }})"
+          description: "O serviço no job {{ $labels.job }} está inacessível na porta {{ $labels.instance }} há mais de 1 minuto. Verifique se o contentor caiu ou se a rota de métricas falhou."
+
+      - alert: Nos_Down_SCIERA
+        expr: scion_global_hops == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Rota SCION inalcançável ({{ $labels.instance }})"
+          description: "O número de saltos globais é zero (scion_global_hops == 0) na instância {{ $labels.instance }}. O nó ou caminho de destino encontra-se inacessível."
+
+  - name: scion_performance_alerts
+    rules:
+      - alert: Descartes_Pacotes_Invalidos
+        expr: sum by (neighbor_isd_as) (rate(router_dropped_pkts_total{reason="invalid"}[1m])) > 0
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Pacotes Inválidos Descartes (Vizinho {{ $labels.neighbor_isd_as }})"
+          description: "O roteador SCION está a descartar ativamente pacotes marcados como 'inválidos' provenientes do vizinho {{ $labels.neighbor_isd_as }}. Verifique as configurações da interface e o tráfego do vizinho."
