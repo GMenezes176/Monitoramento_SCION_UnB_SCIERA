@@ -1,0 +1,711 @@
+{
+  "apiVersion": "dashboard.grafana.app/v2",
+  "kind": "Dashboard",
+  "metadata": {
+    "name": "adpbjxw",
+    "namespace": "default",
+    "uid": "60d200ad-959c-4038-82a7-89aee78ed4f7",
+    "resourceVersion": "1795467490937988",
+    "generation": 40,
+    "creationTimestamp": "2026-11-23T20:13:19Z",
+    "labels": {
+      "grafana.app/deprecatedInternalID": "3764077854216192"
+    },
+    "annotations": {
+      "grafana.app/createdBy": "user:afx4gqs51zvnkc",
+      "grafana.app/saved-from-ui": "Grafana v13.2.1 (56cd3e9288)",
+      "grafana.app/updatedBy": "user:afx4gqs51zvnkc",
+      "grafana.app/updatedTimestamp": "2026-11-23T20:58:10Z"
+    }
+  },
+  "spec": {
+    "annotations": [
+      {
+        "kind": "AnnotationQuery",
+        "spec": {
+          "query": {
+            "kind": "DataQuery",
+            "group": "grafana",
+            "version": "v0",
+            "datasource": {
+              "name": "-- Grafana --"
+            },
+            "spec": {}
+          },
+          "enable": true,
+          "hide": true,
+          "iconColor": "rgba(0, 211, 255, 1)",
+          "name": "Annotations & Alerts",
+          "builtIn": true
+        }
+      }
+    ],
+    "cursorSync": "Off",
+    "editable": true,
+    "elements": {
+      "panel-1": {
+        "kind": "Panel",
+        "spec": {
+          "id": 1,
+          "title": "Brasil",
+          "description": "Geomap dinâmico cruzando coordenadas via CSV e conectividade via Prometheus",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "prometheus",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "PBFA97CFB590B2093"
+                      },
+                      "spec": {
+                        "editorMode": "code",
+                        "exemplar": false,
+                        "expr": "scion_global_hops",
+                        "format": "table",
+                        "instant": true,
+                        "legendFormat": "__auto",
+                        "range": false
+                      }
+                    },
+                    "refId": "A",
+                    "hidden": false
+                  }
+                },
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "grafana-testdata-datasource",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "fg577fo99uha8b"
+                      },
+                      "spec": {
+                        "csvContent": "as_destino,latitude,longitude\r\nRNP,-15.793889,-47.882778\r\nGEANT Core,52.375891,4.890934\r\nNATO Cooperative Cyber Defence Centre of Excellence (CCDCoE),59.436962,24.753574\r\nKREONET Chicago Core,41.8781,-87.6298\r\nKREONET Seattle Core,47.6062,-122.3321\r\nUFMS,-20.5015,-54.6133\r\nUFES,-20.2976,-40.2958\r\nUFMG,-19.8691,-43.9664\r\nUFPR,-25.4284,-49.2733",
+                        "scenarioId": "csv_content",
+                        "seriesCount": 1
+                      }
+                    },
+                    "refId": "B",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [
+                {
+                  "kind": "Transformation",
+                  "group": "joinByField",
+                  "spec": {
+                    "options": {
+                      "byField": "as_destino",
+                      "mode": "outer"
+                    }
+                  }
+                }
+              ],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "geomap",
+            "version": "13.2.1",
+            "spec": {
+              "options": {
+                "basemap": {
+                  "config": {
+                    "server": "streets",
+                    "theme": "dark"
+                  },
+                  "name": "Layer 0",
+                  "noRepeat": false,
+                  "type": "esri-xyz"
+                },
+                "controls": {
+                  "mouseWheelZoom": true,
+                  "showAttribution": true,
+                  "showDebug": false,
+                  "showMeasure": false,
+                  "showScale": false,
+                  "showZoom": true
+                },
+                "layers": [
+                  {
+                    "config": {
+                      "showLegend": false,
+                      "size": {
+                        "fixed": 15
+                      },
+                      "style": {
+                        "color": {
+                          "field": "Value",
+                          "fixed": "dark-green"
+                        },
+                        "opacity": 0.9,
+                        "size": {
+                          "fixed": 24,
+                          "max": 15,
+                          "min": 2
+                        },
+                        "symbol": {
+                          "fixed": "img/icons/marker/circle.svg",
+                          "mode": "fixed"
+                        }
+                      }
+                    },
+                    "filterData": {
+                      "id": "byRefId",
+                      "options": "joinByField-A-B"
+                    },
+                    "layer-tooltip": false,
+                    "location": {
+                      "lat": -15.76,
+                      "latitude": "latitude",
+                      "lon": -47.87,
+                      "longitude": "longitude",
+                      "mode": "coords"
+                    },
+                    "name": "Status ASes",
+                    "type": "markers"
+                  }
+                ],
+                "tooltip": {
+                  "mode": "details"
+                },
+                "view": {
+                  "allLayers": true,
+                  "dashboardVariable": false,
+                  "id": "coords",
+                  "lat": -20.613209,
+                  "lon": -45.173751,
+                  "noRepeat": false,
+                  "shared": false,
+                  "zoom": 6.27
+                }
+              },
+              "fieldConfig": {
+                "defaults": {
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "value": 0,
+                        "color": "red"
+                      },
+                      {
+                        "value": 1,
+                        "color": "green"
+                      }
+                    ]
+                  },
+                  "color": {
+                    "mode": "thresholds"
+                  },
+                  "custom": {
+                    "hideFrom": {
+                      "legend": false,
+                      "tooltip": false,
+                      "viz": false
+                    }
+                  }
+                },
+                "overrides": []
+              }
+            }
+          }
+        }
+      },
+      "panel-3": {
+        "kind": "Panel",
+        "spec": {
+          "id": 3,
+          "title": "Estados Unidos",
+          "description": "Geomap dinâmico cruzando coordenadas via CSV e conectividade via Prometheus",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "prometheus",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "PBFA97CFB590B2093"
+                      },
+                      "spec": {
+                        "editorMode": "code",
+                        "exemplar": false,
+                        "expr": "scion_global_hops",
+                        "format": "table",
+                        "instant": true,
+                        "legendFormat": "__auto",
+                        "range": false
+                      }
+                    },
+                    "refId": "A",
+                    "hidden": false
+                  }
+                },
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "grafana-testdata-datasource",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "fg577fo99uha8b"
+                      },
+                      "spec": {
+                        "csvContent": "as_destino,latitude,longitude\r\nRNP,-15.793889,-47.882778\r\nGEANT Core,52.375891,4.890934\r\nNATO Cooperative Cyber Defence Centre of Excellence (CCDCoE),59.436962,24.753574\r\nKREONET Chicago Core,41.8781,-87.6298\r\nKREONET Seattle Core,47.6062,-122.3321\r\nUFMS,-20.5015,-54.6133\r\nUFES,-20.2976,-40.2958\r\nUFMG,-19.8691,-43.9664\r\nUFPR,-25.4284,-49.2733",
+                        "scenarioId": "csv_content",
+                        "seriesCount": 1
+                      }
+                    },
+                    "refId": "B",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [
+                {
+                  "kind": "Transformation",
+                  "group": "joinByField",
+                  "spec": {
+                    "options": {
+                      "byField": "as_destino",
+                      "mode": "outer"
+                    }
+                  }
+                }
+              ],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "geomap",
+            "version": "13.2.1",
+            "spec": {
+              "options": {
+                "basemap": {
+                  "config": {
+                    "server": "streets",
+                    "theme": "dark"
+                  },
+                  "name": "Layer 0",
+                  "noRepeat": false,
+                  "type": "esri-xyz"
+                },
+                "controls": {
+                  "mouseWheelZoom": true,
+                  "showAttribution": true,
+                  "showDebug": false,
+                  "showMeasure": false,
+                  "showScale": false,
+                  "showZoom": true
+                },
+                "layers": [
+                  {
+                    "config": {
+                      "showLegend": false,
+                      "size": {
+                        "fixed": 15
+                      },
+                      "style": {
+                        "color": {
+                          "field": "Value",
+                          "fixed": "dark-green"
+                        },
+                        "opacity": 0.9,
+                        "size": {
+                          "fixed": 24,
+                          "max": 15,
+                          "min": 2
+                        },
+                        "symbol": {
+                          "fixed": "img/icons/marker/circle.svg",
+                          "mode": "fixed"
+                        }
+                      }
+                    },
+                    "filterData": {
+                      "id": "byRefId",
+                      "options": "joinByField-A-B"
+                    },
+                    "layer-tooltip": false,
+                    "location": {
+                      "lat": -15.76,
+                      "latitude": "latitude",
+                      "lon": -47.87,
+                      "longitude": "longitude",
+                      "mode": "coords"
+                    },
+                    "name": "Status ASes",
+                    "type": "markers"
+                  }
+                ],
+                "tooltip": {
+                  "mode": "details"
+                },
+                "view": {
+                  "allLayers": true,
+                  "dashboardVariable": false,
+                  "id": "coords",
+                  "lat": 39.719102,
+                  "lon": -98.938156,
+                  "noRepeat": false,
+                  "shared": false,
+                  "zoom": 4.96
+                }
+              },
+              "fieldConfig": {
+                "defaults": {
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "value": 0,
+                        "color": "red"
+                      },
+                      {
+                        "value": 1,
+                        "color": "green"
+                      }
+                    ]
+                  },
+                  "color": {
+                    "mode": "thresholds"
+                  },
+                  "custom": {
+                    "hideFrom": {
+                      "legend": false,
+                      "tooltip": false,
+                      "viz": false
+                    }
+                  }
+                },
+                "overrides": []
+              }
+            }
+          }
+        }
+      },
+      "panel-4": {
+        "kind": "Panel",
+        "spec": {
+          "id": 4,
+          "title": "Europa",
+          "description": "Geomap dinâmico cruzando coordenadas via CSV e conectividade via Prometheus",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "prometheus",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "PBFA97CFB590B2093"
+                      },
+                      "spec": {
+                        "editorMode": "code",
+                        "exemplar": false,
+                        "expr": "scion_global_hops",
+                        "format": "table",
+                        "instant": true,
+                        "legendFormat": "__auto",
+                        "range": false
+                      }
+                    },
+                    "refId": "A",
+                    "hidden": false
+                  }
+                },
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "grafana-testdata-datasource",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "fg577fo99uha8b"
+                      },
+                      "spec": {
+                        "csvContent": "as_destino,latitude,longitude\r\nRNP,-15.793889,-47.882778\r\nGEANT Core,52.375891,4.890934\r\nNATO Cooperative Cyber Defence Centre of Excellence (CCDCoE),59.436962,24.753574\r\nKREONET Chicago Core,41.8781,-87.6298\r\nKREONET Seattle Core,47.6062,-122.3321\r\nUFMS,-20.5015,-54.6133\r\nUFES,-20.2976,-40.2958\r\nUFMG,-19.8691,-43.9664\r\nUFPR,-25.4284,-49.2733",
+                        "scenarioId": "csv_content",
+                        "seriesCount": 1
+                      }
+                    },
+                    "refId": "B",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [
+                {
+                  "kind": "Transformation",
+                  "group": "joinByField",
+                  "spec": {
+                    "options": {
+                      "byField": "as_destino",
+                      "mode": "outer"
+                    }
+                  }
+                }
+              ],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "geomap",
+            "version": "13.2.1",
+            "spec": {
+              "options": {
+                "basemap": {
+                  "config": {
+                    "server": "streets",
+                    "theme": "dark"
+                  },
+                  "name": "Layer 0",
+                  "noRepeat": false,
+                  "type": "esri-xyz"
+                },
+                "controls": {
+                  "mouseWheelZoom": true,
+                  "showAttribution": true,
+                  "showDebug": false,
+                  "showMeasure": false,
+                  "showScale": false,
+                  "showZoom": true
+                },
+                "layers": [
+                  {
+                    "config": {
+                      "showLegend": false,
+                      "size": {
+                        "fixed": 15
+                      },
+                      "style": {
+                        "color": {
+                          "field": "Value",
+                          "fixed": "dark-green"
+                        },
+                        "opacity": 0.9,
+                        "size": {
+                          "fixed": 24,
+                          "max": 15,
+                          "min": 2
+                        },
+                        "symbol": {
+                          "fixed": "img/icons/marker/circle.svg",
+                          "mode": "fixed"
+                        }
+                      }
+                    },
+                    "filterData": {
+                      "id": "byRefId",
+                      "options": "joinByField-A-B"
+                    },
+                    "layer-tooltip": false,
+                    "location": {
+                      "lat": -15.76,
+                      "latitude": "latitude",
+                      "lon": -47.87,
+                      "longitude": "longitude",
+                      "mode": "coords"
+                    },
+                    "name": "Status ASes",
+                    "type": "markers"
+                  }
+                ],
+                "tooltip": {
+                  "mode": "details"
+                },
+                "view": {
+                  "allLayers": true,
+                  "dashboardVariable": false,
+                  "id": "coords",
+                  "lat": 55.637056,
+                  "lon": 6.489203,
+                  "noRepeat": false,
+                  "shared": false,
+                  "zoom": 5.27
+                }
+              },
+              "fieldConfig": {
+                "defaults": {
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "value": 0,
+                        "color": "red"
+                      },
+                      {
+                        "value": 1,
+                        "color": "green"
+                      }
+                    ]
+                  },
+                  "color": {
+                    "mode": "thresholds"
+                  },
+                  "custom": {
+                    "hideFrom": {
+                      "legend": false,
+                      "tooltip": false,
+                      "viz": false
+                    }
+                  }
+                },
+                "overrides": []
+              }
+            }
+          }
+        }
+      }
+    },
+    "layout": {
+      "kind": "TabsLayout",
+      "spec": {
+        "tabs": [
+          {
+            "kind": "TabsLayoutTab",
+            "spec": {
+              "title": "Status ASs - Brasil",
+              "layout": {
+                "kind": "GridLayout",
+                "spec": {
+                  "items": [
+                    {
+                      "kind": "GridLayoutItem",
+                      "spec": {
+                        "x": 0,
+                        "y": 0,
+                        "width": 14,
+                        "height": 23,
+                        "element": {
+                          "kind": "ElementReference",
+                          "name": "panel-1"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "kind": "TabsLayoutTab",
+            "spec": {
+              "title": "Status ASs - Estados Unidos",
+              "layout": {
+                "kind": "GridLayout",
+                "spec": {
+                  "items": [
+                    {
+                      "kind": "GridLayoutItem",
+                      "spec": {
+                        "x": 0,
+                        "y": 0,
+                        "width": 14,
+                        "height": 23,
+                        "element": {
+                          "kind": "ElementReference",
+                          "name": "panel-3"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "kind": "TabsLayoutTab",
+            "spec": {
+              "title": "Status ASs - Europa",
+              "layout": {
+                "kind": "GridLayout",
+                "spec": {
+                  "items": [
+                    {
+                      "kind": "GridLayoutItem",
+                      "spec": {
+                        "x": 0,
+                        "y": 0,
+                        "width": 14,
+                        "height": 23,
+                        "element": {
+                          "kind": "ElementReference",
+                          "name": "panel-4"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "links": [],
+    "liveNow": false,
+    "preload": false,
+    "tags": [
+      "scion",
+      "tcc",
+      "mapa"
+    ],
+    "timeSettings": {
+      "timezone": "browser",
+      "from": "now-6h",
+      "to": "now",
+      "autoRefresh": "",
+      "autoRefreshIntervals": [
+        "5s",
+        "10s",
+        "30s",
+        "1m",
+        "5m",
+        "15m",
+        "30m",
+        "1h",
+        "2h",
+        "1d"
+      ],
+      "hideTimepicker": false,
+      "fiscalYearStartMonth": 0
+    },
+    "title": "Topologia SCION - Mapa Geográfico",
+    "variables": [],
+    "preferences": {
+      "layout": {
+        "kind": "GridLayout",
+        "spec": {
+          "items": []
+        }
+      }
+    }
+  }
+}
